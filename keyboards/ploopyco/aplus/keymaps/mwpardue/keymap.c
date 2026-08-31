@@ -389,14 +389,15 @@ bool process_record_user(uint16_t keycode, keyrecord_t* record) {
             return true;
         case PKC_GESTURE:
             if (record->event.pressed) {
-                /* Send correct gesture mode activation based on preference. */
-                pointing_device_gestures_start();
-                rgblight_set_layer_state(GESTURE_LAYER_COLOUR, true);
-            }
-            /* Switch is released. */
-            else {
-                pointing_device_gestures_end();
-                rgblight_set_layer_state(GESTURE_LAYER_COLOUR, false);
+            pointing_device_gestures_timed_start();
+            //     /* Send correct gesture mode activation based on preference. */
+            //     pointing_device_gestures_start();
+            //     rgblight_set_layer_state(GESTURE_LAYER_COLOUR, true);
+            // }
+            // /* Switch is released. */
+            // else {
+            //     pointing_device_gestures_end();
+            //     rgblight_set_layer_state(GESTURE_LAYER_COLOUR, false);
             }
             return true;
         case PKC_DRAG_SCROLL:
